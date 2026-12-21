@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RxD Cafe | Dates, Dinners & Celebrations by the Beach</title>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0f2233;--sand:#fff8ee;--coral:#b23a26;--gold:#f6c873}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:'Nunito Sans',sans-serif;background:var(--sand);color:var(--navy);line-height:1.65;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:Marcellus,serif;font-weight:400;line-height:1.15}
+h2{font-size:clamp(2rem,4.5vw,3.2rem);margin-bottom:30px}
+h3{font-size:1.35rem}
+a{color:inherit;text-decoration:none}
+img{width:100%;display:block;object-fit:cover;background:#8aa0ad}
+section{padding:90px max(20px,calc((100% - 1140px)/2))}
+.dark{background:var(--navy);color:var(--sand)}
+.tint{background:#fbe6d4}
+nav{position:fixed;inset:0 0 auto;z-index:9;background:var(--navy);color:var(--sand);display:flex;justify-content:space-between;align-items:center;padding:14px 4%}
+.logo{font-size:1.6rem;color:var(--gold)}
+nav ul{display:flex;gap:18px;list-style:none;font-weight:600}
+nav a:hover,nav a.on{color:var(--gold);border-bottom:2px solid var(--gold)}
+#burger{display:none;background:none;border:0;color:var(--sand);font-size:1.8rem}
+.btn{display:inline-block;background:var(--coral);color:#fff;border:2px solid var(--coral);padding:13px 26px;font:800 1rem 'Nunito Sans',sans-serif;cursor:pointer;transition:.3s}
+.btn:hover{background:#86291a;transform:translateY(-3px)}
+.line{background:transparent;border-color:var(--gold);color:var(--gold)}
+#home{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;color:#fff;background:linear-gradient(0deg,#0f2233f5 20%,#0f223366),url(https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1800&q=80) center/cover var(--navy)}
+#home h1{font-size:clamp(3rem,8vw,6.5rem);max-width:900px;animation:up 1s both}
+#home p{font-size:1.2rem;margin:14px 0 24px;max-width:600px}
+#home .btn{margin:0 10px 10px 0}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.two img{height:460px}
+.two p{margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.box{background:#fff;color:var(--navy);border-top:5px solid var(--coral);box-shadow:0 8px 24px #0f22331f;transition:.3s;overflow:hidden}
+.box:hover{transform:translateY(-6px)}
+.box img{height:190px;transition:.5s}
+.box:hover img{transform:scale(1.07)}
+.box div{position:relative;background:#fff;padding:20px}
+.price{font-weight:800;color:var(--coral);font-size:1.3rem}
+del{color:#536271;margin-right:8px;font-size:1rem}
+.tag{display:inline-block;background:var(--gold);color:var(--navy);font-size:.8rem;font-weight:800;padding:2px 10px;margin-bottom:6px}
+.love{border:2px solid var(--gold);padding:36px}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.tabs button{padding:10px 22px;border:2px solid var(--navy);background:none;color:var(--navy);font:800 1rem 'Nunito Sans',sans-serif;cursor:pointer}
+.tabs .on{background:var(--navy);color:#fff}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:20px}
+.item{display:grid;grid-template-columns:96px 1fr auto;gap:14px;align-items:center;border-bottom:1px solid #0f223333;padding-bottom:16px}
+.item img{height:96px;border-radius:50%;transition:.4s}
+.item:hover img{transform:scale(1.1) rotate(4deg)}
+.gal{columns:4 220px;column-gap:14px}
+figure{position:relative;break-inside:avoid;margin-bottom:14px;overflow:hidden;cursor:zoom-in}
+figure img{height:230px;transition:.5s}
+figure:nth-child(odd) img{height:320px}
+figure:hover img{transform:scale(1.08)}
+figcaption{position:absolute;bottom:0;width:100%;background:#0f2233e6;color:#fff;padding:8px 12px;font-weight:600}
+form{display:grid;gap:12px;background:#fff;color:var(--navy);padding:28px}
+input,select,textarea{width:100%;padding:12px;border:2px solid #718596;background:#fff;color:var(--navy);font:inherit}
+.msg{font-weight:800}
+footer{background:#081521;color:var(--sand);text-align:center;padding:50px 20px}
+footer p{margin:10px 0}
+dialog{margin:auto;border:0;background:var(--navy);color:#fff;padding:12px;text-align:center;max-width:94vw}
+dialog::backdrop{background:#000d}
+dialog img{max-height:75vh;width:auto;max-width:100%;margin:auto}
+#top{position:fixed;right:18px;bottom:18px;display:none;z-index:8}
+.reveal{opacity:0;translate:0 30px;transition:opacity .7s,translate .7s,transform .3s}
+.reveal.in{opacity:1;translate:0 0}
+@media(max-width:1000px){
+#burger{display:block}
+nav ul{display:none;position:absolute;top:100%;left:0;right:0;background:var(--navy);flex-direction:column;padding:20px}
+nav ul.open{display:flex}
+.two{grid-template-columns:1fr}
+.two img{height:320px}
+section{padding-block:70px}
+}
+@media(max-width:500px){.item{grid-template-columns:70px 1fr auto}.item img{height:70px}.love{padding:20px}}
+</style>
+</head>
+<body>
+<nav>
+<a class="logo" href="#home">RxD Cafe</a>
+<button id="burger" aria-label="Menu">☰</button>
+<ul>
+<li><a href="#home">Home</a></li><li><a href="#about">About Us</a></li><li><a href="#lovers">For Lovers</a></li><li><a href="#rooms">Book a Room</a></li><li><a href="#menu">Menu</a></li><li><a href="#combos">Combos</a></li><li><a href="#offers">Offers</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#contact">Contact Us</a></li>
+</ul>
+</nav>
+
+<section id="home">
+<p class="tag">BREWED WITH LOVE. SERVED WITH SOUL.</p>
+<h1>Every Cup Tells a Story.</h1>
+<p>The best place for your first date: fresh coffee, candlelight dinners and a beach view you’ll both remember.</p>
+<div><a class="btn" href="#rooms">Book a Celebration</a> <a class="btn line" href="#menu">Explore Our Menu</a> <a class="btn line" href="#about">Discover Our Cafe</a></div>
+</section>
+
+<section id="about" class="two">
+<img class="reveal" data-img="1554118811-1e0d58224f24" data-k="cafe" alt="Cozy cafe interior">
+<div class="reveal">
+<h2>A Little Story Behind Every Sip</h2>
+<p>Welcome to RxD Cafe, a place where every cup brings comfort and every visit creates a beautiful memory.</p>
+<p>We believe that coffee is more than just a drink. It’s a reason to pause, connect, relax, and enjoy life’s little moments.</p>
+<p>From freshly brewed coffee to delicious cakes and delightful snacks, everything is prepared with passion and served with love.</p>
+<p>Whether you’re catching up with friends, spending time with yourself, or enjoying a peaceful evening, RxD Cafe is your perfect little escape.</p>
+<a class="btn" href="#why">Explore More</a>
+</div>
+</section>
+
+<section id="why" class="tint">
+<h2>Why Choose RxD Cafe?</h2>
+<div class="grid">
+<div class="box reveal"><div><h3>☕ Freshly Brewed Coffee</h3><p>Made to order, rich and aromatic.</p></div></div>
+<div class="box reveal"><div><h3>🍰 Delicious Desserts</h3><p>Cakes and brownies for every craving.</p></div></div>
+<div class="box reveal"><div><h3>❤️ Cozy Atmosphere</h3><p>Soft light and no reason to rush.</p></div></div>
+<div class="box reveal"><div><h3>✨ Beautiful Moments</h3><p>Dates, birthdays and quiet evenings.</p></div></div>
+</div>
+</section>
+
+<section id="lovers" class="dark two">
+<div class="love reveal">
+<h2>Your First Date Deserves a Sea Breeze</h2>
+<p>Our <b>Lovers’ Candlelight Dinner</b> includes a beach-view table for two, candles and flowers, 2 welcome drinks, a main course and a heart-shaped dessert.</p>
+<p class="price" style="color:var(--gold)">₹1,499 per couple</p>
+<p>Evenings from 6 PM. Advance booking needed.</p>
+<a class="btn" href="#rooms">Reserve Our Evening</a>
+</div>
+<img class="reveal" data-img="1414235077428-338989a2e8c0" data-k="candlelight,dinner" alt="Romantic dinner setting">
+</section>
+
+<section id="rooms">
+<h2>Private Rooms for Every Occasion</h2>
+<div class="grid" id="roomList"></div>
+<div class="two" style="margin-top:50px;align-items:start">
+<div><h2>Book Your Moment</h2><p>Tell us the date, the occasion and how many guests. Birthdays, anniversaries, proposals, parties and family get-togethers are all welcome.</p></div>
+<form data-done="Your booking details look good." novalidate>
+<input name="name" placeholder="Your name" aria-label="Name" required>
+<input name="phone" type="tel" placeholder="Phone number" aria-label="Phone" pattern="[+0-9 ]{10,15}" required>
+<select aria-label="Occasion" required><option value="">Choose an occasion</option><option>First date</option><option>Candlelight dinner</option><option>Birthday</option><option>Anniversary</option><option>Proposal</option><option>Other celebration</option></select>
+<input type="date" id="date" aria-label="Date" required>
+<input type="number" min="1" max="30" placeholder="Number of guests" aria-label="Guests" required>
+<button class="btn">Check My Details</button>
+<p class="msg" role="status"></p>
+</form>
+</div>
+</section>
+
+<section id="menu" class="tint">
+<h2>Our Delicious Menu</h2>
+<div class="tabs"><button class="on" data-c="coffee">Coffee</button><button data-c="cakes">Cakes &amp; Desserts</button><button data-c="snacks">Snacks</button></div>
+<div class="list" id="items"></div>
+</section>
+
+<section id="combos">
+<h2>Perfect Combos, Better Moments</h2>
+<div class="grid" id="comboList"></div>
+</section>
+
+<section id="offers" class="dark">
+<h2>Something Special for You!</h2>
+<div class="grid">
+<div class="box reveal"><div><h3>20% OFF</h3><p>On your first visit.</p></div></div>
+<div class="box reveal"><div><h3>Buy 1 Get 1 Free</h3><p>On selected coffees.</p></div></div>
+<div class="box reveal"><div><h3>Student Combo ₹179</h3><p>Cold coffee and cheese sandwich with student ID.</p></div></div>
+<div class="box reveal"><div><h3>Weekend Dessert</h3><p>Special dessert prices on Saturday and Sunday.</p></div></div>
+</div>
+</section>
+
+<section id="gallery">
+<h2>A Glimpse of RxD Cafe</h2>
+<div class="gal" id="shots"></div>
+</section>
+
+<section id="contact" class="dark two">
+<div>
+<h2>We’d Love to Hear From You</h2>
+<p>📍 Your Beach Road Address, City</p>
+<p>📞 +91 00000 00000</p>
+<p>✉️ hello@rxdcafe.example</p>
+<p>🕗 Open daily, 8 AM to 11 PM</p>
+<p>📸 <a href="https://instagram.com/">Instagram</a></p>
+<p class="love">🗺️ Google Maps placeholder</p>
+</div>
+<form data-done="Thank you, your message looks good." novalidate>
+<input name="name" placeholder="Your name" aria-label="Name" required>
+<input type="email" placeholder="Email address" aria-label="Email" required>
+<input type="tel" placeholder="Phone number" aria-label="Phone" pattern="[+0-9 ]{10,15}" required>
+<textarea rows="4" placeholder="Your message" aria-label="Message" required></textarea>
+<button class="btn">Submit</button>
+<p class="msg" role="status"></p>
+</form>
+</section>
+
+<footer>
+<p class="logo">RxD Cafe</p>
+<p>Good Coffee. Good Food. Good Vibes.</p>
+<p><a href="#about">About</a> | <a href="#menu">Menu</a> | <a href="#combos">Combos</a> | <a href="#rooms">Bookings</a> | <a href="#contact">Contact</a></p>
+<p><a href="https://instagram.com/" aria-label="Instagram">📸</a> &nbsp; <a href="https://facebook.com/" aria-label="Facebook">👍</a></p>
+<p>+91 00000 00000 | hello@rxdcafe.example</p>
+<p>© 2026 RxD Cafe. All Rights Reserved.</p>
+</footer>
+<button class="btn" id="top" aria-label="Back to top">↑</button>
+<dialog id="light"><img alt=""><p></p><form method="dialog" style="background:none;padding:0"><button class="btn">Close</button></form></dialog>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const pic=(id,k,alt)=>`<img data-img="${id}" data-k="${k}" alt="${alt}">`;
+function load(){
+  $$('img[data-img]:not([src])').forEach(i=>{
+    i.onerror=()=>{i.onerror=null;i.src='https://loremflickr.com/700/500/'+i.dataset.k};
+    i.src=`https://images.unsplash.com/photo-${i.dataset.img}?auto=format&fit=crop&w=900&q=80`;
+  });
+}
+// name|price|description|photo id|keyword|badge
+const menu={
+coffee:[
+"Cappuccino|99|Espresso with velvety foam|1572442388796-11668a67e53d|cappuccino|Best Seller",
+"Cafe Latte|129|Smooth and milky|1541167760496-1628856ab772|latte|Popular",
+"Espresso|79|Short and intense|1510591509098-f4fdc6d0ff04|espresso",
+"Cold Coffee|129|Chilled and creamy|1461023058943-07fcbe16d735|icedcoffee|Best Seller",
+"Mocha|149|Coffee meets chocolate|1578314675249-a6910f80cc4e|mocha",
+"Americano|99|Clean and bold|1551030173-122aabc4489c|americano",
+"Caramel Macchiato|159|Vanilla milk and caramel|1485808191679-5f86510681a2|macchiato",
+"Chocolate Coffee|139|Rich cocoa and coffee|1542990253-0d0f5be5f0ed|hotchocolate"],
+cakes:[
+"Chocolate Truffle Cake|149|Silky ganache layers|1578985545062-69928b1d9587|chocolatecake|Best Seller",
+"Red Velvet Cake|159|Cream cheese frosting|1586788680434-30d324b2d46f|redvelvet",
+"Brownie|119|Warm and fudgy|1606313564200-e75d5e30476c|brownie|Popular",
+"Cheesecake|179|Creamy on a buttery base|1533134242443-d4fd215305ad|cheesecake",
+"Chocolate Muffin|89|Moist and chocolatey|1607958996333-41aef7caefaa|muffin",
+"Donuts|79|Soft with sweet glaze|1551024601-bec78aea704b|donut"],
+snacks:[
+"French Fries|99|Golden and crisp|1573080496219-bb080dd4f877|fries|Popular",
+"Cheese Sandwich|99|Toasted and melty|1528735602780-2552fd46c7af|sandwich",
+"Veg Burger|129|Crunchy patty, fresh greens|1520072959219-c595dc870360|veggieburger",
+"Garlic Bread|109|Buttery and herby|1573140401552-3fab0b24306f|garlicbread",
+"Pizza|229|Veggies and mozzarella|1513104890138-7c749659a591|pizza|Best Seller",
+"Nachos|149|With cheese and salsa|1513456852971-30c0b8199d4d|nachos",
+"Grilled Sandwich|119|Spiced vegetable filling|1553909489-cd47e0907980|grilledsandwich"]};
+function show(c){
+  $('#items').innerHTML=menu[c].map(s=>{const [n,p,d,id,k,b]=s.split('|');
+  return `<div class="item">${pic(id,k,n)}<div>${b?`<span class="tag">${b}</span>`:''}<h3>${n}</h3><p>${d}</p></div><span class="price">₹${p}</span></div>`}).join('');
+  load();
+}
+$$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.classList.toggle('on',x===b));show(b.dataset.c)});
+
+const cards=(el,data)=>$(el).innerHTML=data.map(s=>{const [n,d,p,id,k,o]=s.split('|');
+return `<article class="box reveal">${pic(id,k,n)}<div>${o?`<span class="tag">Save ₹${o-p}</span>`:''}<h3>${n}</h3><p>${d}</p><p class="price">${o?`<del>₹${o}</del>₹`:'From ₹'}${p}</p></div></article>`}).join('');
+cards('#roomList',[
+"Sunset Couple Cabin|Private seating for two with candles|999|1517248135467-4c7edcad34c4|restaurant",
+"Birthday Room|Balloons and decor for up to 15 guests|2499|1530103862676-de8c9debad1d|birthday",
+"Grand Celebration Hall|Parties and anniversaries up to 30 guests|4999|1519167758481-83f550bb49b3|party"]);
+cards('#comboList',[
+"Morning Bliss|Cappuccino + Chocolate Croissant|149|1555507036-ab1f4038808a|croissant|179",
+"Coffee & Crunch|Cold Coffee + French Fries|179|1573080496219-bb080dd4f877|fries|228",
+"Sweet Escape|Chocolate Brownie + Cafe Latte|199|1606313564200-e75d5e30476c|brownie|248",
+"Friends Forever|2 Cold Coffees + 2 Cheese Sandwiches|299|1528735602780-2552fd46c7af|sandwich|456"]);
+$('#shots').innerHTML=[
+"Beach views|1507525428034-b723cf961d3e|beach",
+"Cafe interior|1554118811-1e0d58224f24|cafe",
+"Coffee preparation|1442512595331-e89e73853f31|barista",
+"Cappuccino art|1541167760496-1628856ab772|latteart",
+"Chocolate cake|1578985545062-69928b1d9587|cake",
+"Delicious snacks|1513104890138-7c749659a591|snacks",
+"Cozy seating|1559925393-8be0ec4767c8|seating",
+"Friends and coffee|1521017432531-fbd92d768814|friends"
+].map(s=>{const [n,id,k]=s.split('|');return `<figure tabindex="0">${pic(id,k,n)}<figcaption>${n}</figcaption></figure>`}).join('');
+show('coffee');
+
+$$('figure').forEach(f=>{
+  f.onclick=()=>{const i=f.querySelector('img');$('#light img').src=i.src;$('#light p').textContent=i.alt;$('#light').showModal()};
+  f.onkeydown=e=>{if(e.key==='Enter')f.click()};
+});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}));
+$$('.reveal').forEach(e=>io.observe(e));
+
+$('#burger').onclick=()=>$('nav ul').classList.toggle('open');
+$('nav ul').onclick=()=>$('nav ul').classList.remove('open');
+addEventListener('scroll',()=>{
+  $('#top').style.display=scrollY>600?'block':'none';
+  let cur='home';
+  $$('section').forEach(s=>{if(s.getBoundingClientRect().top<150)cur=s.id});
+  if(cur==='why')cur='about';
+  $$('nav ul a').forEach(a=>a.classList.toggle('on',a.hash==='#'+cur));
+});
+$('#top').onclick=()=>scrollTo({top:0});
+
+const now=new Date();
+$('#date').min=new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+$$('form[data-done]').forEach(f=>f.onsubmit=e=>{
+  e.preventDefault();
+  const bad=[...f.querySelectorAll('[required]')].find(x=>!x.value.trim()||!x.checkValidity());
+  const m=f.querySelector('.msg');
+  m.style.color=bad?'#a12616':'#17602f';
+  m.textContent=bad?'Please check: '+bad.getAttribute('aria-label'):f.dataset.done+' This is a demo, so nothing was sent. Please call us to confirm.';
+  if(bad)bad.focus();else f.reset();
+});
+</script>
+</body>
+</html>
