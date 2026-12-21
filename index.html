@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+
+<html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <meta name="description" content="RD GAMING - Your ultimate destination for esports tournaments, gaming, professional coaching and competitive training."> <title>RD GAMING | Enter The Arena</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"> <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style> :root { --bg: #080b14; --card: #111827; --purple: #9b5cff; --blue: #00d4ff; --green: #00ff9d; --white: #ffffff; --muted: #a5afc3; --border: rgba(255,255,255,.1); } * { margin: 0; padding: 0; box-sizing: border-box; } html { scroll-behavior: smooth; scroll-padding-top: 85px; } body { font-family: 'Poppins', sans-serif; background: var(--bg); color: var(--white); overflow-x: hidden; } a { color: inherit; text-decoration: none; } img { max-width: 100%; display: block; } section { padding: 90px 8%; } .container { max-width: 1250px; margin: auto; } .section-heading { text-align: center; margin-bottom: 50px; } .section-heading span { color: var(--green); font-size: 13px; letter-spacing: 3px; font-weight: 600; } .section-heading h2 { font-family: 'Orbitron', sans-serif; font-size: clamp(25px, 4vw, 38px); margin: 15px 0; } .section-heading p { color: var(--muted); max-width: 650px; margin: auto; font-size: 14px; line-height: 1.8; } .btn { display: inline-block; padding: 13px 25px; border-radius: 5px; background: linear-gradient(100deg, var(--purple), #5d38d6); color: white; font-weight: 600; font-size: 13px; border: 1px solid transparent; transition: .3s; cursor: pointer; } .btn:hover { transform: translateY(-4px); box-shadow: 0 0 25px rgba(155,92,255,.6); } .btn-outline { background: transparent; border: 1px solid var(--green); color: var(--green); } .btn-outline:hover { background: var(--green); color: #080b14; } /* NAVIGATION */ header { position: sticky; top: 0; z-index: 1000; background: rgba(8,11,20,.94); backdrop-filter: blur(15px); border-bottom: 1px solid var(--border); } .navbar { max-width: 1400px; margin: auto; padding: 18px 6%; display: flex; align-items: center; justify-content: space-between; } .logo { font-family: 'Orbitron', sans-serif; font-size: 24px; font-weight: 800; color: var(--white); } .logo span { color: var(--green); } .nav-links { display: flex; align-items: center; gap: 22px; } .nav-links a { color: #c5cadd; font-size: 12px; transition: .3s; } .nav-links a:hover { color: var(--green); } .menu-toggle { display: none; } .menu-icon { display: none; font-size: 27px; cursor: pointer; } /* HERO */ .hero { min-height: 90vh; display: flex; align-items: center; position: relative; background: linear-gradient(90deg, rgba(8,11,20,.98), rgba(8,11,20,.65), rgba(8,11,20,.4)), url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1800') center/cover; } .hero-content { max-width: 800px; } .hero-label { color: var(--green); letter-spacing: 4px; font-size: 13px; margin-bottom: 20px; } .hero h1 { font-family: 'Orbitron', sans-serif; font-size: clamp(38px, 6vw, 76px); line-height: 1.2; margin-bottom: 25px; } .hero h1 span { color: var(--green); text-shadow: 0 0 25px rgba(0,255,157,.4); } .hero p { color: #c4c9d8; line-height: 1.9; max-width: 600px; font-size: 15px; margin-bottom: 30px; } .hero-buttons { display: flex; flex-wrap: wrap; gap: 15px; } /* STATS */ .stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; padding: 35px 8%; background: #0e1422; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); } .stat { text-align: center; } .stat h2 { font-family: 'Orbitron', sans-serif; color: var(--green); font-size: 30px; } .stat p { color: var(--muted); font-size: 12px; margin-top: 8px; } /* ABOUT */ .about-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 50px; } .about-image img { height: 430px; width: 100%; object-fit: cover; border-radius: 12px; border: 1px solid var(--purple); } .about-content h3 { font-family: 'Orbitron', sans-serif; font-size: 25px; margin-bottom: 20px; } .about-content p { color: var(--muted); font-size: 14px; line-height: 2; margin-bottom: 20px; } .mission-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 25px; } .mission { background: var(--card); padding: 20px; border-left: 3px solid var(--green); border-radius: 6px; } .mission h4 { color: var(--green); margin-bottom: 10px; } /* COMMON CARDS */ .card-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; } .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; transition: .35s; } .card:hover { transform: translateY(-8px); border-color: var(--purple); box-shadow: 0 10px 35px rgba(155,92,255,.15); } .card img { width: 100%; height: 200px; object-fit: cover; } .card-body { padding: 22px; } .card-body h3 { font-family: 'Orbitron', sans-serif; font-size: 16px; margin-bottom: 12px; } .card-body p { color: var(--muted); font-size: 12px; line-height: 1.8; margin-bottom: 15px; } .tag { display: inline-block; background: rgba(0,255,157,.1); color: var(--green); padding: 5px 10px; font-size: 10px; border-radius: 3px; margin-bottom: 12px; } /* GAMES */ .games { background: #0c1120; } .game-category { margin-bottom: 50px; } .game-category h3 { font-family: 'Orbitron', sans-serif; font-size: 22px; color: var(--green); margin-bottom: 20px; border-left: 4px solid var(--purple); padding-left: 15px; } .game-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; } .game-card { position: relative; overflow: hidden; border-radius: 8px; height: 230px; border: 1px solid var(--border); } .game-card img { width: 100%; height: 100%; object-fit: cover; transition: .5s; } .game-card:hover img { transform: scale(1.1); } .game-info { position: absolute; bottom: 0; width: 100%; padding: 35px 15px 15px; background: linear-gradient(transparent,rgba(0,0,0,.95)); } .game-info h4 { font-family: 'Orbitron', sans-serif; font-size: 14px; } .game-info p { color: var(--green); font-size: 11px; margin-top: 5px; } /* TOURNAMENTS */ .tournament-card { padding-bottom: 20px; } .tournament-card img { height: 190px; } .tournament-details { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0; } .tournament-details div { font-size: 11px; color: var(--muted); } .tournament-details strong { display: block; color: var(--white); margin-top: 4px; font-size: 13px; } .open { color: var(--green); } .coming { color: #ffb84d; } /* TRAINING */ .training { background: #0c1120; } .training-card { padding: 30px; } .training-card .number { font-family: 'Orbitron', sans-serif; color: var(--green); font-size: 32px; margin-bottom: 20px; } .training-card ul { list-style: none; margin: 20px 0; } .training-card li { color: var(--muted); font-size: 12px; padding: 8px 0; border-bottom: 1px solid var(--border); } .training-card li::before { content: "✦ "; color: var(--green); } /* COACHES */ .coach-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; } .coach-card { text-align: center; } .coach-card img { height: 250px; object-fit: cover; object-position: top; } .coach-card .card-body p { margin-bottom: 8px; } .coach-info { text-align: left; margin: 15px 0; padding-top: 12px; border-top: 1px solid var(--border); } /* GALLERY */ .gallery { background: #0c1120; } .gallery-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 15px; } .gallery-grid img { width: 100%; height: 220px; object-fit: cover; border-radius: 8px; transition: .4s; } .gallery-grid img:hover { transform: scale(1.04); filter: brightness(1.2); } /* VIDEOS */ .video-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; } .video-card { background: var(--card); border-radius: 10px; padding: 12px; border: 1px solid var(--border); } .video-card iframe { width: 100%; aspect-ratio: 16/9; border: 0; border-radius: 6px; } .video-card h3 { font-size: 14px; margin: 15px 5px 8px; } /* WHY US */ .why { background: #0c1120; } .why-card { padding: 25px; } .why-card .icon { font-size: 30px; color: var(--green); margin-bottom: 15px; } /* PRICING */ .price-card { padding: 30px; text-align: center; } .price-card.featured { border-color: var(--green); transform: scale(1.03); box-shadow: 0 0 25px rgba(0,255,157,.1); } .price-card h3 { font-family: 'Orbitron', sans-serif; font-size: 18px; } .price { font-family: 'Orbitron', sans-serif; color: var(--green); font-size: 30px; margin: 20px 0; } .price-card ul { list-style: none; margin-bottom: 25px; } .price-card li { font-size: 12px; color: var(--muted); padding: 10px; border-bottom: 1px solid var(--border); } /* TESTIMONIALS */ .testimonials { background: #0c1120; } .testimonial-card { padding: 25px; } .stars { color: #ffc857; margin-bottom: 15px; } .testimonial-card p { font-style: italic; } .testimonial-card h4 { color: var(--green); margin-top: 20px; } /* FAQ */ .faq-container { max-width: 850px; margin: auto; } details { background: var(--card); border: 1px solid var(--border); margin-bottom: 12px; border-radius: 6px; padding: 18px 22px; } summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--white); } details p { color: var(--muted); font-size: 13px; line-height: 1.8; padding-top: 15px; } /* FORMS */ .forms { background: #0c1120; } .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; } .form-box { background: var(--card); padding: 30px; border: 1px solid var(--border); border-radius: 10px; } .form-box h3 { font-family: 'Orbitron', sans-serif; font-size: 18px; margin-bottom: 25px; color: var(--green); } .form-box input, .form-box select, .form-box textarea { width: 100%; padding: 13px; margin-bottom: 15px; background: #080d18; border: 1px solid var(--border); border-radius: 5px; color: white; font-family: inherit; font-size: 12px; } .form-box input:focus, .form-box select:focus, .form-box textarea:focus { outline: none; border-color: var(--green); } .form-box textarea { height: 110px; resize: vertical; } .form-box select option { background: #080d18; } /* CONTACT */ .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; } .contact-info h3 { font-family: 'Orbitron', sans-serif; margin-bottom: 25px; } .contact-info p { color: var(--muted); font-size: 13px; margin-bottom: 20px; line-height: 1.8; } .map { width: 100%; height: 280px; border: 0; border-radius: 8px; } /* FOOTER */ footer { background: #05070d; padding: 60px 8% 20px; border-top: 1px solid var(--border); } .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 35px; margin-bottom: 40px; } .footer-grid h3 { font-family: 'Orbitron', sans-serif; font-size: 15px; margin-bottom: 20px; } .footer-grid p, .footer-grid a { color: var(--muted); font-size: 12px; line-height: 2.3; display: block; } .footer-grid a:hover { color: var(--green); } .footer-bottom { border-top: 1px solid var(--border); padding-top: 20px; text-align: center; color: var(--muted); font-size: 11px; } /* ANIMATIONS */ @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } } .hero-content { animation: float 5s ease-in-out infinite; } /* RESPONSIVE */ @media(max-width:1050px) { .nav-links { gap: 12px; } .nav-links a { font-size: 10px; } .coach-grid { grid-template-columns: repeat(2,1fr); } .game-grid { grid-template-columns: repeat(3,1fr); } } @media(max-width:850px) { .menu-icon { display: block; } .nav-links { display: none; position: absolute; top: 68px; left: 0; width: 100%; background: #0b1020; flex-direction: column; align-items: stretch; padding: 20px 8%; border-bottom: 1px solid var(--border); } .nav-links a { font-size: 13px; padding: 10px; } .menu-toggle:checked ~ .nav-links { display: flex; } .stats { grid-template-columns: repeat(2,1fr); } .about-grid, .contact-grid, .form-grid { grid-template-columns: 1fr; } .card-grid { grid-template-columns: repeat(2,1fr); } .video-grid { grid-template-columns: repeat(2,1fr); } .gallery-grid { grid-template-columns: repeat(2,1fr); } .footer-grid { grid-template-columns: repeat(2,1fr); } } @media(max-width:550px) { section { padding: 65px 5%; } .hero { min-height: 80vh; } .hero h1 { font-size: 36px; } .hero p { font-size: 13px; } .stats { padding: 25px 5%; } .stat h2 { font-size: 23px; } .card-grid, .game-grid, .coach-grid, .video-grid { grid-template-columns: 1fr; } .gallery-grid { grid-template-columns: repeat(2,1fr); gap: 8px; } .gallery-grid img { height: 150px; } .mission-grid { grid-template-columns: 1fr; } .price-card.featured { transform: none; } .footer-grid { grid-template-columns: 1fr; } .form-box { padding: 20px; } } </style>
+
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header> <nav class="navbar"> <a href="#home" class="logo">RD <span>GAMING</span></a>
+
+<input type="checkbox" id="menu-toggle" class="menu-toggle">
+<label for="menu-toggle" class="menu-icon">☰</label>
+
+<div class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#games">Games</a>
+    <a href="#tournaments">Tournaments</a>
+    <a href="#training">Training</a>
+    <a href="#coaches">Coaches</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+    <a href="#membership" class="btn">Join Now</a>
+</div>
+
+
+</nav> </header>
+
+<!-- HOME -->
+
+<section class="hero" id="home"> <div class="container"> <div class="hero-content"> <div class="hero-label">WELCOME TO THE NEXT LEVEL</div>
+
+    <h1>ENTER THE ARENA.<br><span>BECOME A LEGEND.</span></h1>
+
+    <p>
+    Welcome to RD GAMING — Your ultimate destination for competitive gaming,
+    professional esports training, exciting tournaments, and an unstoppable
+    gaming community. Discover your potential and make every match count.
+    </p>
+
+    <div class="hero-buttons">
+        <a href="#games" class="btn">EXPLORE GAMES</a>
+        <a href="#membership" class="btn btn-outline">JOIN OUR ARENA</a>
+    </div>
+</div>
+
+
+</div> </section>
+
+<!-- STATS -->
+
+<div class="stats"> <div class="stat"> <h2>500+</h2> <p>Gaming Members</p> </div> <div class="stat"> <h2>20+</h2> <p>Professional Coaches</p> </div> <div class="stat"> <h2>50+</h2> <p>Tournaments Hosted</p> </div> <div class="stat"> <h2>10+</h2> <p>Games Available</p> </div> </div>
+
+<!-- ABOUT -->
+
+<section id="about"> <div class="container"> <div class="section-heading"> <span>WHO WE ARE</span> <h2>MORE THAN JUST GAMING</h2> <p>We are a community built around passion, competition, friendship and the love of gaming.</p> </div>
+
+<div class="about-grid">
+    <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=900" alt="Professional gaming arena setup">
+    </div>
+
+    <div class="about-content">
+        <h3>WELCOME TO RD GAMING</h3>
+        <p>
+        Every great gamer starts somewhere. At RD GAMING, we believe that
+        gaming is more than winning matches. It is about learning, growing,
+        building friendships and discovering what you are capable of.
+        </p>
+
+        <p>
+        Whether you are a beginner exploring your favourite game or an
+        experienced player preparing for esports competitions, our community
+        gives you a place to improve, compete and belong.
+        </p>
+
+        <div class="mission-grid">
+            <div class="mission">
+                <h4>OUR MISSION</h4>
+                <p>Develop gaming talent and create opportunities for every player.</p>
+            </div>
+            <div class="mission">
+                <h4>OUR VISION</h4>
+                <p>Build a strong esports community where every gamer can shine.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+</div> </section>
+
+<!-- WHY US -->
+
+<section class="why"> <div class="container"> <div class="section-heading"> <span>THE RD ADVANTAGE</span> <h2>WHY CHOOSE RD GAMING?</h2> </div>
+
+<div class="card-grid">
+    <div class="card why-card">
+        <div class="icon">🎮</div>
+        <div class="card-body">
+            <h3>Premium Gaming Setup</h3>
+            <p>Enjoy a dedicated gaming environment designed for immersive gameplay.</p>
+        </div>
+    </div>
+
+    <div class="card why-card">
+        <div class="icon">🏆</div>
+        <div class="card-body">
+            <h3>Regular Tournaments</h3>
+            <p>Challenge other players and experience competitive gaming.</p>
+        </div>
+    </div>
+
+    <div class="card why-card">
+        <div class="icon">🎯</div>
+        <div class="card-body">
+            <h3>Expert Coaching</h3>
+            <p>Learn strategies and improve your skills with experienced coaches.</p>
+        </div>
+    </div>
+
+    <div class="card why-card">
+        <div class="icon">🤝</div>
+        <div class="card-body">
+            <h3>Gaming Community</h3>
+            <p>Meet new people, make friends and grow together.</p>
+        </div>
+    </div>
+
+    <div class="card why-card">
+        <div class="icon">⚡</div>
+        <div class="card-body">
+            <h3>Skill Development</h3>
+            <p>Improve reflexes, communication and game understanding.</p>
+        </div>
+    </div>
+
+    <div class="card why-card">
+        <div class="icon">🚀</div>
+        <div class="card-body">
+            <h3>Esports Opportunities</h3>
+            <p>Prepare for competitive events and take your gaming journey further.</p>
+        </div>
+    </div>
+</div>
+
+
+</div> </section>
+
+<!-- GAMES -->
+
+<section class="games" id="games"> <div class="container"> <div class="section-heading"> <span>FIND YOUR GAME</span> <h2>CHOOSE YOUR BATTLEFIELD</h2> <p>From high-speed racing to intense action and console battles, there is something for every gamer.</p> </div>
+
+<div class="game-category">
+    <h3>🏎️ RACING GAMES</h3>
+    <div class="game-grid">
+        <div class="game-card">
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600" alt="Forza Horizon racing">
+            <div class="game-info"><h4>Forza Horizon 5</h4><p>RACING | PC / XBOX</p></div>
+        </div>
+        <div class="game-card">
+            <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600" alt="Need for Speed racing">
+            <div class="game-info"><h4>Need for Speed</h4><p>RACING | PC / CONSOLE</p></div>
+        </div>
+        <div class="game-card">
+            <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=600" alt="Racing simulator">
+            <div class="game-info"><h4>Assetto Corsa</h4><p>SIM RACING | PC</p></div>
+        </div>
+        <div class="game-card">
+            <img src="https://images.unsplash.com/photo-1532906619279-a4b7267faa66?w=600" alt="Formula racing">
+            <div class="game-info"><h4>F1 Racing</h4><p>RACING | PC / CONSOLE</p></div>
+        </div>
+    </div>
+</div>
+
+<div class="game-category">
+    <h3>⚔️ ACTION GAMES</h3>
+    <div class="game-grid">
+        <div class="game-card">
+            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600" alt="Valorant esports gaming">
+            <div class="game-info"><h4>Valorant</h4><p>FPS | PC</p></div>
+        </div>
+        <div class="game-card">
+            <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600" alt="Counter Strike gaming">
+            <div class="game-info"><h4>Counter-Strike 2</h4><p>FPS | PC</p></div>
+        </div>
+        <div class="game-card">
+            <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=600" alt="Action gaming">
+            <div class="game-info"><h4>Call of Duty</h4><p>ACTION | PC / CONSOLE</p></div>
+        </div>
+        <div class="game-card">
+            <img src="https://images.unsplash.com/photo-1560253023-3ec5d502959f?w=600" alt="Battle royale game">
+            <div class="game-info"><h4>PUBG / Fortnite</h4><p>BATTLE ROYALE</p></div>
+        </div>
+    </div>
+</div>
+
+<div class="game-category">
+    <h3>👑 CLASH ROYALE</h3>
+    <div class="game-grid">
+        <div class="game-card">
+            <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600" alt="Strategy gaming">
+            <div class="game-info"><h4>1v1 Battles</h4><p>COMPETITIVE</p></div>
+        </div>
+        <div class="game-card">
+            <img src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?w=600" alt="Gaming strategy">
+            <div class="game-info"><h4>Strategy Training</h4><p>SKILL DEVELOPMENT</p></div>
+        </div>
+        <div class="game-card">
+            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600" alt="Gaming tournament">
+            <div class="game-info"><h4>Friendly Battles</h4><p>COMMUNITY</p></div>
+        </div>
+        <div class="game-card">
+            <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=600" alt="Clash Royale competition">
+            <div class="game-info"><h4>Clash Royale Cup</h4><p>TOURNAMENTS</p></div>
+        </div>
+    </div>
+</div>
+
+<div class="game-category">
+    <h3>🎮 PLAYSTATION GAMES</h3>
+    <div class="game-grid">
+        <div class="game-card">
+            <img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=600" alt="PlayStation console gaming">
+            <div class="game-info"><h4>EA SPORTS FC</h4><p>SPORTS | PLAYSTATION</p></div>
+        </div>
+        <div class="game-card">
+            <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=600" alt="Console gaming">
+            <div class="game-info"><h4>God of War</h4><p>ACTION | PLAYSTATION</p></div>
+        </div>
+        <div class="game-card">
+            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600" alt="Spider-Man gaming">
+            <div class="game-info"><h4>Spider-Man</h4><p>ACTION | PLAYSTATION</p></div>
+        </div>
+        <div class="game-card">
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600" alt="Gran Turismo racing">
+            <div class="game-info"><h4>Gran Turismo</h4><p>RACING | PLAYSTATION</p></div>
+        </div>
+    </div>
+</div>
+
+<div class="game-category">
+    <h3>🕹️ XBOX GAMES</h3>
+    <div class="game-grid">
+        <div class="game-card">
+            <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600" alt="Forza Motorsport">
+            <div class="game-info"><h4>Forza Motorsport</h4><p>RACING | XBOX</p></div>
+        </div>
+        <div class="game-card">
+            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600" alt="Halo gaming">
+            <div class="game-info"><h4>Halo Infinite</h4><p>FPS | XBOX</p></div>
+        </div>
+        <div class="game-card">
+            <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=600" alt="Minecraft">
+            <div class="game-info"><h4>Minecraft</h4><p>ADVENTURE | XBOX</p></div>
+        </div>
+        <div class="game-card">
+            <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600" alt="Xbox action games">
+            <div class="game-info"><h4>Call of Duty</h4><p>ACTION | XBOX</p></div>
+        </div>
+    </div>
+</div>
+
+
+</div> </section>
+
+<!-- TOURNAMENTS -->
+
+<section id="tournaments"> <div class="container"> <div class="section-heading"> <span>COMPETE AND WIN</span> <h2>UPCOMING TOURNAMENTS</h2> <p>Your next victory starts here. Register, compete and show everyone what you can do.</p> </div>
+
+<div class="card-grid">
+    <div class="card tournament-card">
+        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600" alt="Valorant tournament">
+        <div class="card-body">
+            <span class="tag">REGISTRATION OPEN</span>
+            <h3>VALORANT CHAMPIONSHIP</h3>
+            <p>Bring your squad and compete in an exciting 5v5 tournament.</p>
+            <div class="tournament-details">
+                <div>Game<strong>Valorant</strong></div>
+                <div>Format<strong>5v5</strong></div>
+                <div>Entry Fee<strong>₹199 / Team</strong></div>
+                <div>Prize Pool<strong>₹15,000</strong></div>
+                <div>Date<strong>30 Jan 2027</strong></div>
+                <div>Time<strong>11:00 AM</strong></div>
+            </div>
+            <a href="#register" class="btn">REGISTER NOW</a>
+        </div>
+    </div>
+
+    <div class="card tournament-card">
+        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600" alt="Clash Royale tournament">
+        <div class="card-body">
+            <span class="tag">REGISTRATION OPEN</span>
+            <h3>CLASH ROYALE CUP</h3>
+            <p>Test your strategy and become the champion of the arena.</p>
+            <div class="tournament-details">
+                <div>Game<strong>Clash Royale</strong></div>
+                <div>Format<strong>1v1</strong></div>
+                <div>Entry Fee<strong>₹99</strong></div>
+                <div>Prize Pool<strong>₹5,000</strong></div>
+                <div>Date<strong>05 Feb 2027</strong></div>
+                <div>Time<strong>12:00 PM</strong></div>
+            </div>
+            <a href="#register" class="btn">REGISTER NOW</a>
+        </div>
+    </div>
+
+    <div class="card tournament-card">
+        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600" alt="Racing tournament">
+        <div class="card-body">
+            <span class="tag coming">COMING SOON</span>
+            <h3>RACING CHALLENGE</h3>
+            <p>Speed, precision and control. Prove your racing skills.</p>
+            <div class="tournament-details">
+                <div>Game<strong>Forza Horizon 5</strong></div>
+                <div>Format<strong>Individual</strong></div>
+                <div>Entry Fee<strong>₹149</strong></div>
+                <div>Prize Pool<strong>₹7,500</strong></div>
+                <div>Date<strong>15 Feb 2027</strong></div>
+                <div>Time<strong>2:00 PM</strong></div>
+            </div>
+            <a href="#register" class="btn">VIEW DETAILS</a>
+        </div>
+    </div>
+
+    <div class="card tournament-card">
+        <img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=600" alt="EA FC tournament">
+        <div class="card-body">
+            <span class="tag">REGISTRATION OPEN</span>
+            <h3>FIFA CHAMPIONS LEAGUE</h3>
+            <p>Pick your team, take control and fight for the championship.</p>
+            <div class="tournament-details">
+                <div>Game<strong>EA SPORTS FC</strong></div>
+                <div>Format<strong>1v1</strong></div>
+                <div>Entry Fee<strong>₹99</strong></div>
+                <div>Prize Pool<strong>₹5,000</strong></div>
+                <div>Date<strong>20 Feb 2027</strong></div>
+                <div>Time<strong>1:00 PM</strong></div>
+            </div>
+            <a href="#register" class="btn">REGISTER NOW</a>
+        </div>
+    </div>
+</div>
+
+
+</div> </section>
+
+<!-- TRAINING -->
+
+<section class="training" id="training"> <div class="container"> <div class="section-heading"> <span>IMPROVE YOUR SKILLS</span> <h2>TRAIN LIKE A PRO</h2> <p>Every champion starts with practice. Find the right training programme and take your gameplay to the next level.</p> </div>
+
+<div class="card-grid">
+    <div class="card training-card">
+        <div class="number">01</div>
+        <h3>BEGINNER PROGRAM</h3>
+        <p>Build your confidence and understand the fundamentals of your favourite games.</p>
+        <ul>
+            <li>Basic gaming mechanics</li>
+            <li>Game understanding</li>
+            <li>Controls and settings</li>
+            <li>Fundamental strategies</li>
+        </ul>
+        <p><strong>Duration:</strong> 4 Weeks</p>
+        <p><strong>Mode:</strong> Individual / Group</p>
+        <a href="#booking" class="btn">ENROL NOW</a>
+    </div>
+
+    <div class="card training-card">
+        <div class="number">02</div>
+        <h3>ADVANCED PROGRAM</h3>
+        <p>Develop competitive skills and learn how to make smarter decisions in matches.</p>
+        <ul>
+            <li>Competitive strategies</li>
+            <li>Advanced gameplay</li>
+            <li>Team coordination</li>
+            <li>Performance improvement</li>
+        </ul>
+        <p><strong>Duration:</strong> 8 Weeks</p>
+        <p><strong>Mode:</strong> Individual / Group</p>
+        <a href="#booking" class="btn">ENROL NOW</a>
+    </div>
+
+    <div class="card training-card">
+        <div class="number">03</div>
+        <h3>PRO ESPORTS PROGRAM</h3>
+        <p>Prepare for competitive tournaments with structured practice and coaching.</p>
+        <ul>
+            <li>Tournament preparation</li>
+            <li>Competitive mindset</li>
+            <li>Scrims and practice</li>
+            <li>Performance analysis</li>
+        </ul>
+        <p><strong>Duration:</strong> 12 Weeks</p>
+        <p><strong>Mode:</strong> Individual / Team</p>
+        <a href="#booking" class="btn">ENROL NOW</a>
+    </div>
+</div>
+
+
+</div> </section>
+
+<!-- COACHES -->
+
+<section id="coaches"> <div class="container"> <div class="section-heading"> <span>MEET YOUR MENTORS</span> <h2>OUR PROFESSIONAL COACHES</h2> <p>Great players never stop learning. Meet the people who can help you become better.</p> </div>
+
+<div class="coach-grid">
+    <div class="card coach-card">
+        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=500" alt="Coach Rahul Sharma">
+        <div class="card-body">
+            <h3>Rahul Sharma</h3>
+            <span class="tag">FPS / VALORANT</span>
+            <p>5 Years Experience</p>
+            <div class="coach-info">
+                <p><strong>Days:</strong> Monday – Friday</p>
+                <p><strong>Time:</strong> 10 AM – 2 PM</p>
+                <p><strong>Mode:</strong> Individual & Group</p>
+            </div>
+            <a href="#booking" class="btn">BOOK SESSION</a>
+        </div>
+    </div>
+
+    <div class="card coach-card">
+        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=500" alt="Coach Arjun Patil">
+        <div class="card-body">
+            <h3>Arjun Patil</h3>
+            <span class="tag">RACING GAMES</span>
+            <p>4 Years Experience</p>
+            <div class="coach-info">
+                <p><strong>Days:</strong> Mon, Wed, Sat</p>
+                <p><strong>Time:</strong> 2 PM – 6 PM</p>
+                <p><strong>Mode:</strong> Individual & Group</p>
+            </div>
+            <a href="#booking" class="btn">BOOK SESSION</a>
+        </div>
+    </div>
+
+    <div class="card coach-card">
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500" alt="Coach Sneha Deshmukh">
+        <div class="card-body">
+            <h3>Sneha Deshmukh</h3>
+            <span class="tag">CLASH ROYALE</span>
+            <p>3 Years Experience</p>
+            <div class="coach-info">
+                <p><strong>Days:</strong> Tue – Sunday</p>
+                <p><strong>Time:</strong> 11 AM – 4 PM</p>
+                <p><strong>Mode:</strong> Individual</p>
+            </div>
+            <a href="#booking" class="btn">BOOK SESSION</a>
+        </div>
+    </div>
+
+    <div class="card coach-card">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500" alt="Coach Aditya Kulkarni">
+        <div class="card-body">
+            <h3>Aditya Kulkarni</h3>
+            <span class="tag">PLAYSTATION / XBOX</span>
+            <p>6 Years Experience</p>
+            <div class="coach-info">
+                <p><strong>Days:</strong> Monday – Saturday</p>
+                <p><strong>Time:</strong> 4 PM – 8 PM</p>
+                <p><strong>Mode:</strong> Individual & Group</p>
+            </div>
+            <a href="#booking" class="btn">BOOK SESSION</a>
+        </div>
+    </div>
+</div>
+
+
+</div> </section>
+
+<!-- GALLERY -->
+
+<section class="gallery" id="gallery"> <div class="container"> <div class="section-heading"> <span>EXPERIENCE THE ENERGY</span> <h2>INSIDE RD GAMING ARENA</h2> <p>Every match creates a memory. Every player has a story.</p> </div>
+
+<div class="gallery-grid">
+    <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=600" alt="Gaming computer setup">
+    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600" alt="Esports tournament">
+    <img src="https://images.unsplash.com/photo-1603481546238-487240415921?w=600" alt="Gaming equipment">
+    <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600" alt="Gaming player">
+    <img src="https://images.unsplash.com/photo-1598550476439-6847785fcea6?w=600" alt="RGB gaming station">
+    <img src="https://images.unsplash.com/photo-1560253023-3ec5d502959f?w=600" alt="Gaming setup">
+    <img src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?w=600" alt="Gaming technology">
+    <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=600" alt="Gaming controller">
+</div>
+
+
+</div> </section>
+
+<!-- VIDEOS -->
+
+<section> <div class="container"> <div class="section-heading"> <span>WATCH THE ACTION</span> <h2>REAL PLAYERS. REAL GAMEPLAY.</h2> <p>Explore gaming content and competitive gameplay highlights.</p> </div>
+
+<div class="video-grid">
+    <div class="video-card">
+        <iframe src="https://www.youtube.com/embed/2b3J8L5eK9Y" title="Valorant gameplay" allowfullscreen loading="lazy"></iframe>
+        <h3>VALORANT GAMEPLAY</h3>
+    </div>
+
+    <div class="video-card">
+        <iframe src="https://www.youtube.com/embed/ScMzIvxBSi4" title="Gaming highlights" allowfullscreen loading="lazy"></iframe>
+        <h3>GAMING HIGHLIGHTS</h3>
+    </div>
+
+    <div class="video-card">
+        <iframe src="https://www.youtube.com/embed/aqz-KE-bpKQ" title="Gaming video" allowfullscreen loading="lazy"></iframe>
+        <h3>GAMING EXPERIENCE</h3>
+    </div>
+</div>
+
+
+</div> </section>
+
+<!-- MEMBERSHIP -->
+
+<section id="membership" class="training"> <div class="container"> <div class="section-heading"> <span>YOUR GAMING JOURNEY STARTS HERE</span> <h2>CHOOSE YOUR GAMING EXPERIENCE</h2> </div>
+
+<div class="card-grid">
+    <div class="card price-card">
+        <h3>BASIC GAMER</h3>
+        <div class="price">₹499<span style="font-size:12px;color:#aaa">/month</span></div>
+        <ul>
+            <li>Basic Gaming Access</li>
+            <li>Standard Gaming Setup</li>
+            <li>Community Access</li>
+            <li>Limited Gaming Hours</li>
+        </ul>
+        <a href="#contact" class="btn">JOIN NOW</a>
+    </div>
+
+    <div class="card price-card featured">
+        <span class="tag">MOST POPULAR</span>
+        <h3>PRO GAMER</h3>
+        <div class="price">₹999<span style="font-size:12px;color:#aaa">/month</span></div>
+        <ul>
+            <li>Extended Gaming Access</li>
+            <li>Premium Gaming Setup</li>
+            <li>Tournament Participation</li>
+            <li>Practice Sessions</li>
+            <li>Priority Booking</li>
+        </ul>
+        <a href="#contact" class="btn">JOIN NOW</a>
+    </div>
+
+    <div class="card price-card">
+        <h3>ELITE ESPORTS</h3>
+        <div class="price">₹1999<span style="font-size:12px;color:#aaa">/month</span></div>
+        <ul>
+            <li>Professional Environment</li>
+            <li>Advanced Esports Training</li>
+            <li>Coach Guidance</li>
+            <li>Competitive Practice</li>
+            <li>Tournament Preparation</li>
+        </ul>
+        <a href="#contact" class="btn">JOIN NOW</a>
+    </div>
+</div>
+
+
+</div> </section>
+
+<!-- TESTIMONIALS -->
+
+<section class="testimonials"> <div class="container"> <div class="section-heading"> <span>COMMUNITY STORIES</span> <h2>WHAT OUR GAMERS SAY</h2> <p>Sample testimonials below. Replace these with genuine player feedback when available.</p> </div>
+
+<div class="card-grid">
+    <div class="card testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"I joined as a beginner and found people who genuinely helped me improve. The atmosphere is amazing."</p>
+        <h4>Rohan M.</h4>
+        <span class="tag">Valorant Player</span>
+    </div>
+
+    <div class="card testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"The training sessions helped me understand the game better. I feel much more confident in competitive matches."</p>
+        <h4>Priya S.</h4>
+        <span class="tag">Clash Royale Player</span>
+    </div>
+
+    <div class="card testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"I came for the tournaments and stayed for the community. It is a great place to meet fellow gamers."</p>
+        <h4>Akash P.</h4>
+        <span class="tag">Racing Gamer</span>
+    </div>
+</div>
+
+
+</div> </section>
+
+<!-- FAQ -->
+
+<section> <div class="container"> <div class="section-heading"> <span>NEED HELP?</span> <h2>FREQUENTLY ASKED QUESTIONS</h2> </div>
+
+<div class="faq-container">
+    <details>
+        <summary>What is RD GAMING?</summary>
+        <p>RD GAMING is a gaming arena concept offering gaming experiences, esports training, tournaments and community activities.</p>
+    </details>
+
+    <details>
+        <summary>Can beginners join RD GAMING?</summary>
+        <p>Yes. Our beginner training programme is designed to help new players understand their games and improve their skills.</p>
+    </details>
+
+    <details>
+        <summary>Which games are available?</summary>
+        <p>We offer racing, action, Clash Royale, PlayStation and Xbox gaming categories.</p>
+    </details>
+
+    <details>
+        <summary>How can I participate in tournaments?</summary>
+        <p>Choose an upcoming tournament and complete the registration form. Contact the arena to confirm registration details.</p>
+    </details>
+
+    <details>
+        <summary>Do you provide esports training?</summary>
+        <p>Yes. Sample training programmes include beginner, advanced and professional esports preparation.</p>
+    </details>
+
+    <details>
+        <summary>How can I book a coach?</summary>
+        <p>Use the coach booking form below to select a coach and preferred training schedule.</p>
+    </details>
+
+    <details>
+        <summary>Are individual sessions available?</summary>
+        <p>Yes. Individual and group training options are available depending on the coach and programme.</p>
+    </details>
+
+    <details>
+        <summary>How can I become a member?</summary>
+        <p>Explore the membership packages and contact RD GAMING to enquire about joining.</p>
+    </details>
+</div>
+
+
+</div> </section>
+
+<!-- FORMS -->
+
+<section class="forms"> <div class="container"> <div class="section-heading"> <span>TAKE THE NEXT STEP</span> <h2>JOIN THE ACTION</h2> <p>Register for tournaments or schedule your esports training.</p> </div>
+
+<div class="form-grid">
+
+    <!-- Tournament form: backend integration is required to receive/store submissions. -->
+    <div class="form-box" id="register">
+        <h3>TOURNAMENT REGISTRATION</h3>
+        <form action="#" method="post">
+            <input type="text" placeholder="Player Name" required>
+            <input type="email" placeholder="Email Address" required>
+            <input type="tel" placeholder="Phone Number" pattern="[0-9]{10}" title="Enter a 10-digit phone number" required>
+
+            <select required>
+                <option value="">Select Game</option>
+                <option>Valorant</option>
+                <option>Clash Royale</option>
+                <option>Forza Horizon 5</option>
+                <option>EA SPORTS FC</option>
+            </select>
+
+            <select required>
+                <option value="">Select Tournament</option>
+                <option>Valorant Championship</option>
+                <option>Clash Royale Cup</option>
+                <option>Racing Challenge</option>
+                <option>FIFA Champions League</option>
+            </select>
+
+            <input type="text" placeholder="Team Name (Optional)">
+
+            <button type="submit" class="btn">SUBMIT REGISTRATION</button>
+        </form>
+    </div>
+
+    <!-- Coach form: backend integration is required to receive/store bookings. -->
+    <div class="form-box" id="booking">
+        <h3>BOOK A COACH</h3>
+        <form action="#" method="post">
+            <input type="text" placeholder="Player Name" required>
+            <input type="email" placeholder="Email Address" required>
+            <input type="tel" placeholder="Contact Number" pattern="[0-9]{10}" required>
+
+            <select required>
+                <option value="">Select Coach</option>
+                <option>Rahul Sharma</option>
+                <option>Arjun Patil</option>
+                <option>Sneha Deshmukh</option>
+                <option>Aditya Kulkarni</option>
+            </select>
+
+            <select required>
+                <option value="">Training Programme</option>
+                <option>Beginner</option>
+                <option>Advanced</option>
+                <option>Professional Esports</option>
+            </select>
+
+            <input type="date" aria-label="Preferred date" required>
+            <input type="time" aria-label="Preferred time" required>
+
+            <button type="submit" class="btn">REQUEST SESSION</button>
+        </form>
+    </div>
+</div>
+
+
+</div> </section>
+
+<!-- CONTACT -->
+
+<section id="contact"> <div class="container"> <div class="section-heading"> <span>WE WOULD LOVE TO HEAR FROM YOU</span> <h2>LET'S CONNECT AND PLAY</h2> </div>
+
+<div class="contact-grid">
+    <div class="contact-info">
+        <h3>GET IN TOUCH</h3>
+
+        <!-- Replace these sample contact details with actual business information. -->
+        <p>📍 Address: Your Gaming Arena Address, Maharashtra, India</p>
+        <p>📞 Phone: +91 XXXXX XXXXX</p>
+        <p>✉ Email: info@rdgaming.example</p>
+        <p>🕒 Opening Hours: Monday – Sunday, 10 AM – 10 PM</p>
+
+        <p>Follow us and become part of the community:</p>
+        <p>Instagram | YouTube | Discord | Facebook</p>
+
+        <iframe class="map"
+        src="https://maps.google.com/maps?q=Mumbai&t=&z=10&ie=UTF8&iwloc=&output=embed"
+        loading="lazy"
+        title="Map placeholder for RD GAMING"></iframe>
+    </div>
+
+    <!-- Contact form: backend integration is required to deliver messages. -->
+    <div class="form-box">
+        <h3>SEND US A MESSAGE</h3>
+
+        <form action="#" method="post">
+            <input type="text" placeholder="Full Name" required>
+            <input type="email" placeholder="Email Address" required>
+            <input type="tel" placeholder="Phone Number">
+            <input type="text" placeholder="Subject" required>
+            <textarea placeholder="Tell us how we can help you..." required></textarea>
+            <button type="submit" class="btn">SEND MESSAGE</button>
+        </form>
+    </div>
+</div>
+
+
+</div> </section>
+
+<!-- FOOTER -->
+
+<footer> <div class="container">
+
+<div class="footer-grid">
+    <div>
+        <a href="#home" class="logo">RD <span>GAMING</span></a>
+        <p style="margin-top:20px;">
+        A place where passion meets competition. Train, play, compete and
+        become part of a community that lives and breathes gaming.
+        </p>
+        <p style="color:var(--green);margin-top:15px;">
+        BUILT BY GAMERS. POWERED BY PASSION.
+        </p>
+    </div>
+
+    <div>
+        <h3>QUICK LINKS</h3>
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#games">Games</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <div>
+        <h3>EXPLORE</h3>
+        <a href="#tournaments">Tournaments</a>
+        <a href="#training">Training</a>
+        <a href="#coaches">Our Coaches</a>
+        <a href="#membership">Membership</a>
+        <a href="#register">Register</a>
+    </div>
+
+    <div>
+        <h3>GAMING CATEGORIES</h3>
+        <a href="#games">Racing Games</a>
+        <a href="#games">Action Games</a>
+        <a href="#games">Clash Royale</a>
+        <a href="#games">PlayStation</a>
+        <a href="#games">Xbox</a>
+    </div>
+</div>
+
+<div class="footer-bottom">
+    <p>© 2026 RD GAMING. All Rights Reserved. | PLAY HARD. TRAIN SMART. DOMINATE THE ARENA.</p>
+</div>
+
+
+</div> </footer>
+
+</body> </html>
